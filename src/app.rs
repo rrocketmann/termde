@@ -28,8 +28,6 @@ pub struct App {
     pub bounce: Option<(String, u8)>,
     pub catalog: Vec<Spec>,
     pub pins: Vec<(&'static str, &'static str, &'static str)>,
-    pub mouse: Option<(u16, u16)>,
-    pub mouse_down: bool,
     drag: Option<Drag>,
     resize: Option<Resize>,
 }
@@ -73,8 +71,6 @@ impl App {
             bounce: None,
             catalog,
             pins,
-            mouse: None,
-            mouse_down: false,
             drag: None,
             resize: None,
         }
@@ -335,19 +331,13 @@ impl App {
     pub fn on_mouse(&mut self, m: MouseEvent) {
         let x = m.column;
         let y = m.row;
-        self.mouse = Some((x, y));
         match m.kind {
-            MouseEventKind::Down(MouseButton::Left) => {
-                self.mouse_down = true;
-                self.mouse_down(x, y);
-            }
+            MouseEventKind::Down(MouseButton::Left) => self.mouse_down(x, y),
             MouseEventKind::Drag(MouseButton::Left) => self.mouse_drag(x, y),
             MouseEventKind::Up(MouseButton::Left) => {
-                self.mouse_down = false;
                 self.drag = None;
                 self.resize = None;
             }
-            MouseEventKind::Moved => {}
             _ => {}
         }
     }

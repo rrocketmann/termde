@@ -30,7 +30,9 @@ pub fn draw(f: &mut Frame, app: &mut App) {
     if app.runner_open {
         draw_runner(f, app);
     }
-    draw_mouse(f, app);
+    if let Some((x, y)) = app.cursor_position() {
+        f.set_cursor_position(ratatui::layout::Position::new(x, y));
+    }
 }
 
 fn draw_wallpaper(f: &mut Frame, app: &App) {
@@ -264,39 +266,6 @@ fn menu_row<'a>(sel: bool, g: &'a str, name: &'a str, tint: ratatui::style::Colo
         ),
         Span::styled(format!(" {name} "), Style::default().fg(fg).bg(bg)),
     ])
-}
-
-fn draw_mouse(f: &mut Frame, app: &App) {
-    let area = f.area();
-    if let Some((x, y)) = app.cursor_position() {
-        if x < area.width && y < area.height {
-            f.render_widget(
-                Paragraph::new("_").style(
-                    Style::default()
-                        .fg(app.theme.highlight)
-                        .bg(app.theme.accent)
-                        .add_modifier(Modifier::BOLD),
-                ),
-                Rect::new(x, y, 1, 1),
-            );
-        }
-    }
-    let Some((x, y)) = app.mouse else {
-        return;
-    };
-    if x >= area.width || y >= area.height {
-        return;
-    }
-    let ch = if app.mouse_down { "X" } else { "+" };
-    f.render_widget(
-        Paragraph::new(ch).style(
-            Style::default()
-                .fg(app.theme.highlight)
-                .bg(app.theme.danger)
-                .add_modifier(Modifier::BOLD),
-        ),
-        Rect::new(x, y, 1, 1),
-    );
 }
 
 fn draw_runner(f: &mut Frame, app: &App) {

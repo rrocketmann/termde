@@ -10,7 +10,6 @@ use std::io::{self, stdout};
 use std::panic;
 use std::time::Duration;
 
-use crossterm::cursor::{Hide, Show};
 use crossterm::event::{self, DisableMouseCapture, EnableMouseCapture, Event, KeyEventKind};
 use crossterm::execute;
 use crossterm::terminal::{
@@ -70,15 +69,14 @@ fn setup() -> Result<Terminal<CrosstermBackend<io::Stdout>>, Box<dyn std::error:
         out,
         SetTitle("TermDE"),
         EnterAlternateScreen,
-        EnableMouseCapture,
-        Hide
+        EnableMouseCapture
     )?;
     Ok(Terminal::new(CrosstermBackend::new(out))?)
 }
 
 fn restore() -> io::Result<()> {
     disable_raw_mode()?;
-    execute!(stdout(), Show, LeaveAlternateScreen, DisableMouseCapture)?;
+    execute!(stdout(), LeaveAlternateScreen, DisableMouseCapture)?;
     Ok(())
 }
 
