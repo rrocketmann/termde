@@ -4,6 +4,8 @@ A small Windows 95-style desktop in the terminal. The shell is just a
 window manager — **apps are real programs** (cmd, Python, vim, nethack, …)
 running in a PTY inside each window.
 
+![TermDE screenshot](screenshot.png)
+
 ## Run
 
 Use **Windows Terminal** (colors need ANSI / VT mode):
